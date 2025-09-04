@@ -1,0 +1,91 @@
+<?php
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SliderController;
+use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TestimonyController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Auth::routes();
+Route::middleware(['auth'])->group(
+    function () {
+        Route::name('dashboard.')->prefix('dashboard')->group(function () {
+            Route::controller(DashboardController::class)->group(function () {
+                Route::get('/', 'index')->name('index');
+            });
+        });
+
+        // users
+        Route::name('dashboard.')->prefix('dashboard')->group(function () {
+            Route::name('setting.')->prefix('setting')->group(function () {
+                Route::controller(SettingController::class)->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/store', 'store')->name('store');
+                    Route::get('/{id}/edit', 'edit')->name('edit');
+                    Route::put('/{id}', 'update')->name('update');
+                    Route::delete('/{id}', 'destroy')->name('destroy');
+                    Route::get('/{id}', 'show')->name('show');
+                });
+            });
+
+            Route::name('slider.')->prefix('slider')->group(function () {
+                Route::controller(SliderController::class)->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/store', 'store')->name('store');
+                    Route::get('/{id}/edit', 'edit')->name('edit');
+                    Route::put('/{id}', 'update')->name('update');
+                    Route::delete('/{id}', 'destroy')->name('destroy');
+                    Route::get('/{id}', 'show')->name('show');
+                });
+            });
+
+            Route::name('service.')->prefix('service')->group(function () {
+                Route::controller(ServiceController::class)->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/store', 'store')->name('store');
+                    Route::get('/{id}/edit', 'edit')->name('edit');
+                    Route::put('/{id}', 'update')->name('update');
+                    Route::delete('/{id}', 'destroy')->name('destroy');
+                    Route::get('/{id}', 'show')->name('show');
+                });
+            });
+
+            Route::name('about-us.')->prefix('about-us')->group(function () {
+                Route::controller(AboutUsController::class)->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/store', 'store')->name('store');
+                    Route::get('/{id}/edit', 'edit')->name('edit');
+                    Route::put('/{id}', 'update')->name('update');
+                    Route::delete('/{id}', 'destroy')->name('destroy');
+                    Route::get('/{id}', 'show')->name('show');
+                });
+            });
+
+            Route::name('testimony.')->prefix('testimony')->group(function () {
+                Route::controller(TestimonyController::class)->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/store', 'store')->name('store');
+                    Route::get('/{id}/edit', 'edit')->name('edit');
+                    Route::put('/{id}', 'update')->name('update');
+                    Route::delete('/{id}', 'destroy')->name('destroy');
+                    Route::get('/{id}', 'show')->name('show');
+                });
+            });
+        });
+    }
+);
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
