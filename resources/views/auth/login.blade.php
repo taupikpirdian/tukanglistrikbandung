@@ -50,7 +50,7 @@
 
   <!-- Footer -->
   <p class="position-fixed bottom-0 start-50 translate-middle-x mb-2 small text-light">
-    Copyright © KESMAPTA DOKKES POLRI All right reserved | Version :
+    Copyright © TUKANG LISTRIK BANDUNG All right reserved
   </p>
 </div>
 

@@ -3,13 +3,6 @@
     <div class="sidebar-brand">
       <!--begin::Brand Link-->
       <a href="./index.html" class="brand-link">
-        <!--begin::Brand Image-->
-        <img
-          src="{{ asset('assets/images/logo/logo.png') }}"
-          alt="AdminLTE Logo"
-          class="brand-image opacity-75 shadow"
-        />
-        <!--end::Brand Image-->
         <!--begin::Brand Text-->
         <span class="brand-text fw-light">Dashboard</span>
         <!--end::Brand Text-->
@@ -35,20 +28,35 @@
               <p>Dashboard</p>
             </a>
           </li>
-          @if (auth()->user()->hasRole('admin'))
-          <li class="nav-header">USER MANAGEMENT</li>
+          <li class="nav-header">Master</li>
           <li class="nav-item">
-            <a href="{{ route('dashboard.users.index') }}" class="nav-link">
-              <i class="nav-icon bi bi-person"></i>
-              <p>User</p>
+            <a href="{{ route('dashboard.slider.index') }}" class="nav-link">
+              <i class="nav-icon bi bi-database"></i>
+              <p>Slider</p>
             </a>
           </li>
-          @endif
-          <li class="nav-header">Medical Check</li>
           <li class="nav-item">
-            <a href="{{ route('dashboard.medical.index') }}" class="nav-link">
+            <a href="{{ route('dashboard.service.index') }}" class="nav-link">
               <i class="nav-icon bi bi-database"></i>
-              <p>List Data</p>
+              <p>Service</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ route('dashboard.about-us.index') }}" class="nav-link">
+              <i class="nav-icon bi bi-database"></i>
+              <p>About Us</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ route('dashboard.setting.index') }}" class="nav-link">
+              <i class="nav-icon bi bi-database"></i>
+              <p>Setting</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ route('dashboard.testimony.index') }}" class="nav-link">
+              <i class="nav-icon bi bi-database"></i>
+              <p>Testimony</p>
             </a>
           </li>
         </ul>
