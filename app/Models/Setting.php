@@ -6,5 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Setting extends Model
 {
-    //
+    protected $table = 'setting';
+    protected $fillable = [
+        'name',
+        'address',
+        'phone',
+        'email',
+        'facebook',
+        'instagram',
+        'twitter',
+        'open_hours',
+        'description'
+    ];
 }
