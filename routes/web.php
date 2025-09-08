@@ -7,12 +7,13 @@ use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TestimonyController;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::controller(HomeController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
 });
 
 Auth::routes();

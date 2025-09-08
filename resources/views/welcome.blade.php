@@ -95,15 +95,17 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <h1 class="display-4 fw-bold mb-4">Layanan Tukang Listrik Profesional di Bandung</h1>
-                    <p class="lead mb-4">Kami menyediakan jasa perbaikan, pemasangan, dan perawatan instalasi listrik untuk rumah dan bisnis Anda dengan harga terjangkau dan garansi terjamin.</p>
+                    <h1 class="display-4 fw-bold mb-4">{{ $slider->name ?? "" }}</h1>
+                    <p class="lead mb-4">{{ $slider->description ?? "" }}</p>
                     <div class="d-flex flex-wrap gap-2">
                         <a href="#kontak" class="btn btn-primary btn-lg">Pesan Sekarang</a>
                         <a href="#layanan" class="btn btn-outline-primary btn-lg">Lihat Layanan</a>
                     </div>
                 </div>
                 <div class="col-lg-6 d-none d-lg-block">
-                    <img src="https://placehold.co/600x400/0063cc/white?text=Tukang+Listrik+Profesional" alt="Tukang Listrik Bandung" class="img-fluid rounded shadow">
+                    @if($slider)
+                        <img src="{{ url('file/sliders/' . $slider->image) }}" alt="Tukang Listrik Bandung" class="img-fluid rounded shadow">
+                    @endif
                 </div>
             </div>
         </div>
@@ -119,78 +121,19 @@
                 </div>
             </div>
             <div class="row g-4">
+                @foreach($services as $service)
                 <div class="col-md-6 col-lg-4">
                     <div class="card service-card p-4">
                         <div class="card-body">
                             <div class="mb-4">
-                                <i class="bi bi-lightning-charge-fill display-6 text-primary"></i>
+                                <i class="{{ $service->icon }} display-6 text-primary"></i>
                             </div>
-                            <h3 class="h4">Instalasi Listrik</h3>
-                            <p>Pemasangan instalasi listrik baru untuk rumah, kantor, atau gedung dengan standar keamanan terbaik.</p>
-                            <a href="#" class="btn btn-link p-0 text-decoration-none">Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                            <h3 class="h4">{{ $service->name }}</h3>
+                            <p>{{ $service->description }}</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card service-card p-4">
-                        <div class="card-body">
-                            <div class="mb-4">
-                                <i class="bi bi-tools display-6 text-primary"></i>
-                            </div>
-                            <h3 class="h4">Perbaikan Listrik</h3>
-                            <p>Perbaikan kerusakan listrik, troubleshooting, dan pemecahan masalah instalasi listrik dengan cepat.</p>
-                            <a href="#" class="btn btn-link p-0 text-decoration-none">Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card service-card p-4">
-                        <div class="card-body">
-                            <div class="mb-4">
-                                <i class="bi bi-house-gear-fill display-6 text-primary"></i>
-                            </div>
-                            <h3 class="h4">Pemasangan CCTV</h3>
-                            <p>Jasa pemasangan sistem keamanan CCTV untuk rumah dan bisnis dengan kualitas terjamin.</p>
-                            <a href="#" class="btn btn-link p-0 text-decoration-none">Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card service-card p-4">
-                        <div class="card-body">
-                            <div class="mb-4">
-                                <i class="bi bi-lightbulb-fill display-6 text-primary"></i>
-                            </div>
-                            <h3 class="h4">Penerangan</h3>
-                            <p>Desain dan pemasangan sistem pencahayaan untuk interior dan eksterior properti Anda.</p>
-                            <a href="#" class="btn btn-link p-0 text-decoration-none">Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card service-card p-4">
-                        <div class="card-body">
-                            <div class="mb-4">
-                                <i class="bi bi-hammer display-6 text-primary"></i>
-                            </div>
-                            <h3 class="h4">Perawatan Berkala</h3>
-                            <p>Layanan perawatan rutin untuk memastikan sistem kelistrikan Anda selalu dalam kondisi terbaik.</p>
-                            <a href="#" class="btn btn-link p-0 text-decoration-none">Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card service-card p-4">
-                        <div class="card-body">
-                            <div class="mb-4">
-                                <i class="bi bi-lightning-charge display-6 text-primary"></i>
-                            </div>
-                            <h3 class="h4">Panel Listrik</h3>
-                            <p>Perancangan, pemasangan, dan perbaikan panel listrik untuk kebutuhan industri dan rumah.</p>
-                            <a href="#" class="btn btn-link p-0 text-decoration-none">Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -229,13 +172,6 @@
             <div class="row g-4">
                 <div class="col-md-6 col-lg-4">
                     <div class="testimonial-card">
-                        <div class="d-flex mb-4">
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                        </div>
                         <p class="mb-4">"Sangat profesional dan cepat tanggap. Listrik rumah yang sering mati akhirnya teratasi berkat jasa mereka. Harganya juga sangat reasonable."</p>
                         <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
@@ -250,13 +186,6 @@
                 </div>
                 <div class="col-md-6 col-lg-4">
                     <div class="testimonial-card">
-                        <div class="d-flex mb-4">
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                        </div>
                         <p class="mb-4">"Pemasangan listrik untuk usaha kopi saya dilakukan dengan rapi dan tepat waktu. Tidak ada kendala sama sekali. Recommended banget!"</p>
                         <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
@@ -271,13 +200,6 @@
                 </div>
                 <div class="col-md-6 col-lg-4">
                     <div class="testimonial-card">
-                        <div class="d-flex mb-4">
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <i class="bi bi-star-half text-warning"></i>
-                        </div>
                         <p class="mb-4">"Teknisinya ramah dan menjelaskan dengan detail masalah yang terjadi pada instalasi listrik rumah saya. Sekarang listrik lebih stabil."</p>
                         <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
@@ -300,50 +222,16 @@
             <div class="row mb-5">
                 <div class="col-lg-6 mx-auto text-center">
                     <h2 class="section-title mx-auto" style="width: fit-content;">Hubungi Kami</h2>
-                    <p>Silakan hubungi kami untuk konsultasi dan penawaran harga</p>
+                    <p>Silakan hubungi kami langsung melalui WhatsApp untuk konsultasi dan penawaran harga</p>
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <div class="card shadow border-0">
-                        <div class="card-body p-5">
-                            <form>
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="name" class="form-label">Nama Lengkap</label>
-                                        <input type="text" class="form-control" id="name" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="email" class="form-label">Email</label>
-                                        <input type="email" class="form-control" id="email" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="phone" class="form-label">Nomor Telepon</label>
-                                        <input type="tel" class="form-control" id="phone" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="service" class="form-label">Jenis Layanan</label>
-                                        <select class="form-select" id="service" required>
-                                            <option value="" selected disabled>Pilih layanan...</option>
-                                            <option value="instalasi">Instalasi Listrik</option>
-                                            <option value="perbaikan">Perbaikan Listrik</option>
-                                            <option value="cctv">Pemasangan CCTV</option>
-                                            <option value="penerangan">Penerangan</option>
-                                            <option value="perawatan">Perawatan Berkala</option>
-                                            <option value="panel">Panel Listrik</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-12 mb-3">
-                                        <label for="message" class="form-label">Pesan</label>
-                                        <textarea class="form-control" id="message" rows="5" required></textarea>
-                                    </div>
-                                    <div class="col-12">
-                                        <button type="submit" class="btn btn-primary btn-lg">Kirim Pesan</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
+                <div class="col-lg-6 mx-auto text-center">
+                    <a href="https://wa.me/6282245678901?text=Halo%20saya%20mau%20konsultasi%20tentang%20layanan%20Tukang%20Listrik"
+                    target="_blank"
+                    class="btn btn-success btn-lg px-5 py-3">
+                    <i class="bi bi-whatsapp me-2"></i> Chat via WhatsApp
+                    </a>
                 </div>
             </div>
         </div>
