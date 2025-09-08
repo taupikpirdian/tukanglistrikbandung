@@ -13,8 +13,12 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
 
 Route::controller(HomeController::class)->group(function () {
-    Route::get('/', 'index')->name('index');
+    Route::get('/', 'index')->name('home');
+    Route::get('/layanan/{slug}', 'serviceDetail')->name('service.detail');
 });
+
+// Sitemap
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.xml');
 
 Auth::routes();
 Route::middleware(['auth'])->group(
@@ -72,6 +76,7 @@ Route::middleware(['auth'])->group(
                     Route::put('/{id}', 'update')->name('update');
                     Route::delete('/{id}', 'destroy')->name('destroy');
                     Route::get('/{id}', 'show')->name('show');
+                    Route::delete('/image/{id}', 'destroyImage')->name('destroy-image');
                 });
             });
 

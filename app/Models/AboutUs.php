@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class AboutUs extends Model
 {
     protected $table = 'about_us';
-    protected $fillable = ['title', 'description'];
+    protected $fillable = ['name', 'description'];
 
     public function images()
     {

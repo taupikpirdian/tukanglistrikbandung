@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class AboutUsImage extends Model
 {
-    protected $table = 'about_us_image';
+    protected $table = 'about_us_images';
     protected $fillable = ['about_us_id', 'path', 'image'];
 
     public function aboutUs()

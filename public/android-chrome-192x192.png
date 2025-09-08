@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- Background -->
+  <rect width="192" height="192" rx="30" ry="30" fill="#0d6efd" />
+  
+  <!-- Electrical symbol -->
+  <path d="M96 40 L96 85 L130 85 L96 152 L96 107 L62 107 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" />
+</svg>

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Testimony extends Model
 {
-    protected $table = 'testimony';
+    protected $table = 'testimonies';
     protected $fillable = [
         'name',
         'description',

@@ -7,7 +7,41 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- SEO Meta Tags -->
+    <title>@yield('title', config('app.name', 'Tukang Listrik Bandung')) - Jasa Instalasi & Perbaikan Listrik Profesional</title>
+    <meta name="description" content="@yield('meta_description', 'Layanan profesional instalasi, perbaikan, dan perawatan listrik di Bandung. Tukang listrik berpengalaman, bergaransi, dan harga terjangkau.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'tukang listrik bandung, jasa listrik bandung, instalasi listrik, perbaikan listrik, perawatan listrik, teknisi listrik bandung')">
+    <meta name="author" content="Tukang Listrik Bandung">
+    <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" />
+    <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" />
+    <meta name="yandex-verification" content="YOUR_YANDEX_VERIFICATION_CODE" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('title', config('app.name', 'Tukang Listrik Bandung')) - Jasa Instalasi & Perbaikan Listrik Profesional">
+    <meta property="og:description" content="@yield('meta_description', 'Layanan profesional instalasi, perbaikan, dan perawatan listrik di Bandung. Tukang listrik berpengalaman, bergaransi, dan harga terjangkau.')">
+    <meta property="og:image" content="@yield('og_image', asset('assets/images/logo.png'))">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ url()->current() }}">
+    <meta property="twitter:title" content="@yield('title', config('app.name', 'Tukang Listrik Bandung')) - Jasa Instalasi & Perbaikan Listrik Profesional">
+    <meta property="twitter:description" content="@yield('meta_description', 'Layanan profesional instalasi, perbaikan, dan perawatan listrik di Bandung. Tukang listrik berpengalaman, bergaransi, dan harga terjangkau.')">
+    <meta property="twitter:image" content="@yield('og_image', asset('assets/images/logo.png'))">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ url()->current() }}" />
+    
+    <!-- Hreflang Tags -->
+    <link rel="alternate" href="{{ url()->current() }}" hreflang="id-id" />
+    <link rel="alternate" href="{{ url()->current() }}" hreflang="x-default" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">

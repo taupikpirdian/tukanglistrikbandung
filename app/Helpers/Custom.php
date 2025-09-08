@@ -185,3 +185,76 @@ if (!function_exists('backtraceLog')) {
         ]);
     }
 }
+
+if (!function_exists('getFirstChar')) {
+    function getFirstChar($string)
+    {
+        /**
+         * example string: Ahmad S
+         * example return: A
+         */
+        $string = trim($string);
+
+        if ($string === '') {
+            return '';
+        }
+
+        // ambil huruf pertama dari string yang sudah di-trim
+        return mb_substr($string, 0, 1, 'UTF-8');
+    }
+}
+
+if (!function_exists('readablePhone')) {
+    function readablePhone(string $phone): string
+    {
+        // hapus semua selain digit
+        $digits = preg_replace('/\D+/', '', $phone);
+
+        // jika mulai dengan 0 (contoh: 0822...), ubah menjadi 62...
+        if (strpos($digits, '0') === 0) {
+            $digits = '62' . substr($digits, 1);
+        }
+
+        // default: tidak ada country code
+        $countryCode = '';
+        $national   = $digits;
+
+        // jika dimulai dengan 62 -> treat as Indonesia
+        if (strpos($digits, '62') === 0) {
+            $countryCode = '+62';
+            $national = substr($digits, 2);
+        }
+
+        // tentukan berapa digit yang ikut menempel ke prefix
+        $attachLen = 0;
+        if ($countryCode === '+62') {
+            // untuk nomor seluler Indonesia yang dimulai dengan 8, kita ambil 2 digit (contoh: 82)
+            if (strlen($national) > 1 && $national[0] === '8') {
+                $attachLen = 2;
+            } else {
+                $attachLen = 1;
+            }
+        }
+
+        // jika tidak ada country code, cukup pecah semua jadi blok 3
+        if ($countryCode === '') {
+            return trim(chunk_split($national, 3, ' '));
+        }
+
+        // jika national lebih pendek dari attachLen, kembalikan prefix + national langsung
+        if ($national === '') {
+            return $countryCode;
+        }
+
+        $first = substr($national, 0, $attachLen);
+        $rest  = substr($national, $attachLen);
+
+        $restChunks = trim(chunk_split($rest, 3, ' '));
+        $result = $countryCode . $first;
+        if ($restChunks !== '') {
+            $result .= ' ' . $restChunks;
+        }
+
+        return $result;
+    }
+}

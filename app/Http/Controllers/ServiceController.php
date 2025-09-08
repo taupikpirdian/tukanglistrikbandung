@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 
 class ServiceController extends Controller
@@ -46,6 +47,7 @@ class ServiceController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'icon' => $request->icon,
+            'slug' => Str::slug($request->name),
         ]);
 
         return redirect()->route('dashboard.service.index')->with('success', 'Data created successfully');
@@ -96,6 +98,7 @@ class ServiceController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'icon' => $request->icon,
+            'slug' => Str::slug($request->name),
         ];
 
         $service->update($data);
